@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ديوان العرب | لوحة التحكم التفاعلية للشعر العربي</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="ديوان العرب - لوحة تحكم تفاعلية لاستكشاف الشعراء والقصائد، والتعرف على إحصائيات وبحور وأغراض الشعر العربي مع ميزات القراءة والمقارنة والألعاب التفاعلية.">
+    <meta name="author" content="Antigravity AI">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Chart.js for Data Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Premium Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loader-content">
+            <div class="loader-calligraphy">
+                <span class="calligraphy-text">ديوان العرب</span>
+                <div class="loader-circle"></div>
+                <div class="loader-circle-outer"></div>
+            </div>
+            <div class="loader-info">
+                <p class="loader-title">جاري تحميل كنوز الأدب العربي...</p>
+                <div class="progress-bar-container">
+                    <div id="loading-progress" class="progress-bar"></div>
+                </div>
+                <p id="loading-status" class="loader-status">يتم تحميل بيانات الشعراء...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-feather-pointed brand-icon"></i>
+                <div class="brand-details">
+                    <h1>ديوان العرب</h1>
+                    <span>لوحة التحكم الأدبية</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <button class="nav-btn active" data-tab="home" id="nav-home">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>الرئيسية والإحصائيات</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-btn" data-tab="poets" id="nav-poets">
+                            <i class="fa-solid fa-users"></i>
+                            <span>دليل الشعراء</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-btn" data-tab="poems" id="nav-poems">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>مستكشف القصائد</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-btn" data-tab="insights" id="nav-insights">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>تحليلات وأدوات</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-btn" data-tab="library" id="nav-library">
+                            <i class="fa-solid fa-bookmark"></i>
+                            <span>المكتبة المفضلة</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-btn" data-tab="trivia" id="nav-trivia">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>مسابقة الشعر</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-badge">
+                    <div class="avatar"><i class="fa-solid fa-user-nib"></i></div>
+                    <div class="user-info">
+                        <h4>عاشق الأدب</h4>
+                        <span id="library-count">0 قصيدة محفوظة</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Mobile Header / Top Bar -->
+            <header class="mobile-header">
+                <button id="toggle-sidebar" class="mobile-menu-btn" aria-label="فتح القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="mobile-brand">
+                    <i class="fa-solid fa-feather-pointed brand-icon"></i>
+                    <h2>ديوان العرب</h2>
+                </div>
+                <div id="mobile-bookmark-indicator" class="mobile-bookmark">
+                    <i class="fa-solid fa-bookmark"></i>
+                </div>
+            </header>
+
+            <!-- Active Tab Content -->
+            <section class="tab-pane active" id="tab-home">
+                <div class="pane-header">
+                    <h2>الرئيسية والإحصائيات العامة</h2>
+                    <p>نظرة تحليلية شاملة على دواوين الشعر وقصائد الشعراء في قاعدة البيانات.</p>
+                </div>
+                
+                <!-- KPI Widgets Grid -->
+                <div class="kpi-grid">
+                    <div class="kpi-card" id="kpi-poets">
+                        <div class="kpi-icon"><i class="fa-solid fa-user-pen"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value" id="kpi-val-poets">0</span>
+                            <span class="kpi-label">إجمالي الشعراء</span>
+                        </div>
+                        <div class="kpi-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> موثقين</div>
+                    </div>
+                    <div class="kpi-card" id="kpi-poems">
+                        <div class="kpi-icon"><i class="fa-solid fa-scroll"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value" id="kpi-val-poems">0</span>
+                            <span class="kpi-label">إجمالي القصائد</span>
+                        </div>
+                        <div class="kpi-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> ديوان ومجموعات</div>
+                    </div>
+                    <div class="kpi-card" id="kpi-verses">
+                        <div class="kpi-icon"><i class="fa-solid fa-lines-leaning"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value" id="kpi-val-verses">0</span>
+                            <span class="kpi-label">إجمالي الأبيات</span>
+                        </div>
+                        <div class="kpi-trend positive">موزعة بالتساوي</div>
+                    </div>
+                    <div class="kpi-card" id="kpi-views">
+                        <div class="kpi-icon"><i class="fa-solid fa-eye"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value" id="kpi-val-views">0</span>
+                            <span class="kpi-label">مجموع المشاهدات</span>
+                        </div>
+                        <div class="kpi-trend positive">تفاعل مستمر</div>
+                    </div>
+                </div>
+
+                <!-- Charts Layout Grid -->
+                <div class="charts-grid">
+                    <div class="chart-card large">
+                        <h3><i class="fa-solid fa-earth-asia"></i> التوزيع الجغرافي للشعراء (حسب البلد)</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-countries"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fa-solid fa-pie-chart"></i> تصنيف القصائد</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-poem-types"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card large">
+                        <h3><i class="fa-solid fa-font"></i> الحروف الأكثر استخداماً في الروي (قافية القصيدة)</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-rhyme-letters"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fa-solid fa-hourglass-half"></i> توزيع الشعراء عبر العصور التاريخية</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-eras"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Lists Rows -->
+                <div class="stats-row">
+                    <div class="leaderboard-card">
+                        <h3><i class="fa-solid fa-fire"></i> الشعراء الأكثر زيارة</h3>
+                        <ul id="top-poets-list" class="leaderboard-list">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                    <div class="leaderboard-card">
+                        <h3><i class="fa-solid fa-star"></i> القصائد الأكثر قراءة</h3>
+                        <ul id="top-poems-list" class="leaderboard-list">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Poets Tab -->
+            <section class="tab-pane" id="tab-poets">
+                <div class="pane-header">
+                    <h2>دليل الشعراء</h2>
+                    <p>تصفح وتفحّص سِير وإحصائيات الشعراء، وابحث عنهم بناءً على حقبهم أو بلدانهم.</p>
+                </div>
+
+                <!-- Filter Toolbar -->
+                <div class="filter-toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="poet-search-input" placeholder="ابحث باسم الشاعر أو جزء من سيرته الذاتية...">
+                    </div>
+                    <div class="selectors-group">
+                        <div class="custom-select-wrapper">
+                            <select id="poet-filter-country">
+                                <option value="">كل البلدان</option>
+                            </select>
+                        </div>
+                        <div class="custom-select-wrapper">
+                            <select id="poet-filter-era">
+                                <option value="">كل العصور</option>
+                            </select>
+                        </div>
+                        <div class="custom-select-wrapper">
+                            <select id="poet-sort">
+                                <option value="visits-desc">الأكثر زيارة</option>
+                                <option value="poems-desc">الأكثر قصائد</option>
+                                <option value="verses-desc">الأكثر أبياتاً</option>
+                                <option value="name-asc">الاسم (أ - ي)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Poets Cards Grid -->
+                <div class="poets-grid" id="poets-grid-container">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Pagination / Load more -->
+                <div class="pagination-container">
+                    <span id="poet-results-count" class="results-count">يتم عرض 0 من أصل 0 شاعر</span>
+                    <button id="poet-load-more" class="btn primary-btn">تحميل المزيد <i class="fa-solid fa-angle-down"></i></button>
+                </div>
+            </section>
+
+            <!-- Poems Tab -->
+            <section class="tab-pane" id="tab-poems">
+                <div class="pane-header flex-header">
+                    <div>
+                        <h2>مستكشف القصائد</h2>
+                        <p>ابحث في نصوص القصائد وعناوينها، وفلتر بالروي والنوع والغرض الشعري.</p>
+                    </div>
+                    <div class="random-poem-badge" id="btn-random-poem">
+                        <i class="fa-solid fa-shuffle"></i> قصيدة عشوائية
+                    </div>
+                </div>
+
+                <!-- Filters for Poems -->
+                <div class="filter-toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="poem-search-input" placeholder="ابحث في عنوان القصيدة أو كلمة في الأبيات...">
+                    </div>
+                    <div class="selectors-group">
+                        <div class="custom-select-wrapper">
+                            <select id="poem-filter-type">
+                                <option value="">كل الأنواع</option>
+                                <option value="فصحى">فصحى</option>
+                                <option value="عامية">عامية</option>
+                            </select>
+                        </div>
+                        <div class="custom-select-wrapper">
+                            <select id="poem-filter-rhyme">
+                                <option value="">حرف الروي (القافية)</option>
+                            </select>
+                        </div>
+                        <div class="custom-select-wrapper">
+                            <select id="poem-filter-poet">
+                                <option value="">كل الشعراء</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Poems List Grid -->
+                <div class="poems-list-container" id="poems-list-container">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Pagination for Poems -->
+                <div class="pagination-container">
+                    <span id="poem-results-count" class="results-count">يتم عرض 0 من أصل 0 قصيدة</span>
+                    <button id="poem-load-more" class="btn primary-btn">تحميل المزيد <i class="fa-solid fa-angle-down"></i></button>
+                </div>
+            </section>
+
+            <!-- Insights / Analysis Tab -->
+            <section class="tab-pane" id="tab-insights">
+                <div class="pane-header">
+                    <h2>التحليلات المقارنة والأدوات المتقدمة</h2>
+                    <p>أدوات مبتكرة لمقارنة الشعراء ودراسة الروي والبحث المخصص.</p>
+                </div>
+
+                <div class="insights-container">
+                    
+                    <!-- Feature Grid: Rhyme Finder & Compare -->
+                    <div class="insights-tools-grid">
+                        
+                        <!-- Tool 1: Rhyme Explorer -->
+                        <div class="tool-card">
+                            <div class="tool-title">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                                <h3>مستكشف القوافي التفصيلي</h3>
+                            </div>
+                            <p class="tool-desc">اختر حرف روي لعرض الأبيات التي تنتهي به وإحصائياتها.</p>
+                            
+                            <div class="rhyme-selection-panel" id="rhyme-buttons-grid">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                            
+                            <div id="rhyme-results-panel" class="hidden-panel">
+                                <h4 id="rhyme-panel-title">قصائد تنتهي بحرف الروي: </h4>
+                                <div class="rhyme-poems-scroll" id="rhyme-poems-list"></div>
+                            </div>
+                        </div>
+
+                        <!-- Tool 2: Poet comparison -->
+                        <div class="tool-card">
+                            <div class="tool-title">
+                                <i class="fa-solid fa-arrows-left-right"></i>
+                                <h3>محرك المقارنة البينية للشعراء</h3>
+                            </div>
+                            <p class="tool-desc">اختر شاعرين لإجراء مقارنة بيانية وإحصائية بين أعمالهما ومسيرتيهما.</p>
+                            
+                            <div class="comparison-selectors">
+                                <div class="select-col">
+                                    <label>الشاعر الأول</label>
+                                    <select id="compare-poet-1">
+                                        <option value="">اختر الشاعر الأول...</option>
+                                    </select>
+                                </div>
+                                <div class="vs-divider">VS</div>
+                                <div class="select-col">
+                                    <label>الشاعر الثاني</label>
+                                    <select id="compare-poet-2">
+                                        <option value="">اختر الشاعر الثاني...</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <button id="btn-compare-poets" class="btn primary-btn btn-full">ابدأ المقارنة الآن</button>
+
+                            <!-- Comparison Results Output -->
+                            <div id="poets-comparison-results" class="comparison-output-card hidden">
+                                <!-- Rendered dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tool 3: Random Quotes / Verse of the day -->
+                    <div class="tool-card quote-generator-card">
+                        <div class="tool-title">
+                            <i class="fa-solid fa-quote-right"></i>
+                            <h3>بيت شعر عشوائي (من درر العرب)</h3>
+                        </div>
+                        <div class="quote-deck-container">
+                            <div id="quote-display-card" class="quote-display-card">
+                                <p class="quote-verse" id="display-verse-text">« يَا ربِّ أهواكْ... أسعى نَحوَ رضاكْ »</p>
+                                <div class="quote-meta">
+                                    <span class="quote-author" id="display-verse-poet">الشاعر</span>
+                                    <span class="quote-poem" id="display-verse-poem">القصيدة</span>
+                                </div>
+                            </div>
+                            <div class="quote-actions">
+                                <button id="btn-next-quote" class="btn accent-btn"><i class="fa-solid fa-arrows-rotate"></i> بيت آخر</button>
+                                <button id="btn-go-to-poem" class="btn primary-btn"><i class="fa-solid fa-book-open"></i> قراءة القصيدة كاملة</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bookmarks Library Tab -->
+            <section class="tab-pane" id="tab-library">
+                <div class="pane-header flex-header">
+                    <div>
+                        <h2>المكتبة المفضلة الشخصية</h2>
+                        <p>قصائدك المحفوظة، وتأملاتك، وملاحظاتك المكتوبة على نصوص الشعر.</p>
+                    </div>
+                    <div class="library-export-actions">
+                        <button id="btn-export-json" class="btn icon-btn" title="تصدير كملف JSON"><i class="fa-solid fa-file-export"></i> JSON</button>
+                        <button id="btn-export-md" class="btn icon-btn" title="تصدير كملف Markdown"><i class="fa-solid fa-file-markdown"></i> Markdown</button>
+                    </div>
+                </div>
+
+                <div class="library-layout" id="library-layout-container">
+                    <!-- Dynamic rendering: Empty State OR Columns Grid -->
+                    <div class="empty-state" id="library-empty-state">
+                        <i class="fa-solid fa-heart-broken"></i>
+                        <h3>لا توجد قصائد محفوظة بعد</h3>
+                        <p>تصفح مستكشف القصائد واضغط على علامة المفضلة لحفظ قصيدتك المفضلة وإضافة هوامشك الخاصة هنا.</p>
+                        <button onclick="document.getElementById('nav-poems').click()" class="btn primary-btn">استكشف القصائد الآن</button>
+                    </div>
+
+                    <div class="library-grid hidden" id="library-active-grid">
+                        <div class="library-list-panel">
+                            <h3>القصائد المحفوظة (<span id="library-saved-count">0</span>)</h3>
+                            <div class="library-scroll-list" id="library-saved-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                        <div class="library-notes-panel">
+                            <div id="library-notes-viewer-empty" class="notes-empty-state">
+                                <i class="fa-solid fa-message"></i>
+                                <p>اختر قصيدة من القائمة الجانبية لقراءة ملاحظاتك عليها وتعديلها.</p>
+                            </div>
+                            <div id="library-notes-editor-container" class="notes-editor-container hidden">
+                                <h3 id="note-poem-title">اسم القصيدة</h3>
+                                <p id="note-poem-poet">الشاعر</p>
+                                
+                                <div class="note-edit-area">
+                                    <label for="poem-note-text"><i class="fa-solid fa-pen-fancy"></i> هوامش وتأملات شخصية على القصيدة:</label>
+                                    <textarea id="poem-note-text" placeholder="اكتب تأملاتك، تفسيرك للأبيات، أو سبب إعجابك بهذه القصيدة هنا..."></textarea>
+                                </div>
+                                <div class="note-actions">
+                                    <span id="note-save-status"></span>
+                                    <button id="btn-save-note" class="btn primary-btn">حفظ الملاحظة <i class="fa-solid fa-save"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trivia Tab -->
+            <section class="tab-pane" id="tab-trivia">
+                <div class="pane-header">
+                    <h2>مسابقة الشعر العربي التفاعلية</h2>
+                    <p>اختبر معلوماتك الشعرية والأدبية، وخمن الشاعر صاحب الأبيات المعروضة!</p>
+                </div>
+
+                <div class="trivia-container">
+                    <!-- Trivia Game Start Panel -->
+                    <div id="trivia-start-screen" class="trivia-screen active">
+                        <div class="trivia-welcome-card">
+                            <div class="trivia-hero-icon"><i class="fa-solid fa-trophy"></i></div>
+                            <h3>مرحباً بك في مسابقة ديوان العرب</h3>
+                            <p>سوف تظهر لك أبيات شعرية عشوائية من قاعدة البيانات، وسيتعين عليك تخمين الشاعر الصحيح من بين 4 خيارات متاحة. هل أنت مستعد للسباق الثقافي؟</p>
+                            
+                            <div class="game-modes">
+                                <div class="mode-card active" data-mode="classic">
+                                    <h4>الطور الكلاسيكي</h4>
+                                    <p>10 أسئلة ممتعة، بدون حدود زمنية للتركيز والتأمل.</p>
+                                </div>
+                                <div class="mode-card" data-mode="speed">
+                                    <h4>طور التحدي السريع</h4>
+                                    <p>أجب عن أكبر عدد من الأسئلة في دقيقة واحدة! (15 ثانية لكل سؤال).</p>
+                                </div>
+                            </div>
+
+                            <button id="btn-start-game" class="btn accent-btn lg-btn">ابدأ اللعب الآن <i class="fa-solid fa-play"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Trivia Active Gameplay Panel -->
+                    <div id="trivia-game-screen" class="trivia-screen hidden">
+                        <div class="trivia-header-bar">
+                            <div class="trivia-score">النقاط: <span id="trivia-score-value">0</span></div>
+                            <div class="trivia-progress">سؤال <span id="trivia-question-num">1</span> من <span id="trivia-total-questions">10</span></div>
+                            <div class="trivia-timer hidden" id="trivia-timer-wrapper">المتبقي: <span id="trivia-time-left">15</span>ث</div>
+                        </div>
+
+                        <div class="trivia-question-card">
+                            <span class="question-prompt"><i class="fa-solid fa-quote-left"></i> من هو قائل الأبيات التالية؟</span>
+                            <div class="question-verse" id="trivia-question-text">
+                                <!-- Verse line text -->
+                            </div>
+                        </div>
+
+                        <div class="trivia-options-grid" id="trivia-options-container">
+                            <!-- Button options rendered by JS -->
+                        </div>
+
+                        <div class="trivia-feedback hidden" id="trivia-feedback-panel">
+                            <div class="feedback-icon" id="trivia-feedback-icon"></div>
+                            <div class="feedback-text" id="trivia-feedback-text">إجابة صحيحة! قائلها هو الشاعر ...</div>
+                            <button id="btn-next-question" class="btn primary-btn">السؤال التالي <i class="fa-solid fa-angle-left"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Trivia Game Over Screen -->
+                    <div id="trivia-end-screen" class="trivia-screen hidden">
+                        <div class="trivia-result-card">
+                            <div class="result-badge"><i class="fa-solid fa-medal"></i></div>
+                            <h3>انتهت المسابقة!</h3>
+                            <p class="final-score-text">نقاطك النهائية هي: <span id="trivia-final-score">0</span></p>
+                            <p class="evaluation-text" id="trivia-eval-text">مستوى ممتاز! أنت ملم كلياً بالأدب العربي.</p>
+                            
+                            <div class="score-breakdown">
+                                <div>الإجابات الصحيحة: <span id="trivia-correct-count" class="correct-text">0</span></div>
+                                <div>الإجابات الخاطئة: <span id="trivia-incorrect-count" class="incorrect-text">0</span></div>
+                            </div>
+
+                            <div class="result-actions">
+                                <button id="btn-restart-game" class="btn accent-btn">العب مجدداً <i class="fa-solid fa-arrow-rotate-right"></i></button>
+                                <button id="btn-game-home" class="btn primary-btn">الرجوع للرئيسية <i class="fa-solid fa-home"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Poet Profile Details Drawer Modal -->
+    <div id="poet-detail-drawer" class="drawer">
+        <div class="drawer-overlay" onclick="closePoetDrawer()"></div>
+        <div class="drawer-content">
+            <button class="drawer-close" onclick="closePoetDrawer()" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+            <div class="drawer-body" id="poet-drawer-body">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Immersive Poem Reader Modal -->
+    <div id="poem-reader-modal" class="modal">
+        <div class="modal-overlay" onclick="closePoemModal()"></div>
+        <div class="modal-content">
+            <header class="modal-header">
+                <div class="poem-details-header">
+                    <h3 id="modal-poem-title">اسم القصيدة</h3>
+                    <p id="modal-poem-poet">اسم الشاعر</p>
+                </div>
+                <div class="modal-actions-bar">
+                    <!-- Save bookmark -->
+                    <button id="modal-btn-bookmark" class="btn-action" title="إضافة للمفضلة">
+                        <i class="fa-regular fa-bookmark"></i>
+                    </button>
+                    <!-- Font styling popover trigger -->
+                    <button id="modal-btn-style" class="btn-action" title="تنسيق القراءة" onclick="toggleStylePopup(event)">
+                        <i class="fa-solid fa-font"></i>
+                    </button>
+                    <!-- Share card -->
+                    <button id="modal-btn-share" class="btn-action" title="مشاركة كبطاقة" onclick="generateShareCard()">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+                    <!-- Close modal -->
+                    <button class="modal-close" onclick="closePoemModal()" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </header>
+
+            <!-- Fonts & Theme customizer floating panel -->
+            <div id="style-customizer-popover" class="style-popover hidden">
+                <div class="popover-section">
+                    <h4>حجم الخط</h4>
+                    <div class="font-size-controls">
+                        <button onclick="adjustPoemFontSize(-2)" class="size-btn">أصغر -</button>
+                        <span id="font-size-indicator">22px</span>
+                        <button onclick="adjustPoemFontSize(2)" class="size-btn">أكبر +</button>
+                    </div>
+                </div>
+                <div class="popover-section">
+                    <h4>نوع الخط العربي</h4>
+                    <div class="font-family-selectors">
+                        <button onclick="changePoemFontFamily('Amiri')" class="font-select Amiri-font active">الأميري (كلاسيكي)</button>
+                        <button onclick="changePoemFontFamily('Cairo')" class="font-select Cairo-font">القاهرة (حديث)</button>
+                        <button onclick="changePoemFontFamily('Tajawal')" class="font-select Tajawal-font">تاجاول (ناعم)</button>
+                    </div>
+                </div>
+                <div class="popover-section">
+                    <h4>سمة القراءة (الخلفية)</h4>
+                    <div class="theme-selectors">
+                        <button onclick="changePoemTheme('sepia')" class="theme-select sepia" title="سيبيا دافئ"></button>
+                        <button onclick="changePoemTheme('dark')" class="theme-select dark" title="رمادي داكن"></button>
+                        <button onclick="changePoemTheme('emerald')" class="theme-select emerald" title="أخضر زمردي"></button>
+                        <button onclick="changePoemTheme('white')" class="theme-select white" title="أبيض ساطع"></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Poem Body Section -->
+            <div class="modal-body reader-mode-sepia" id="poem-reader-body">
+                <div class="poem-meta-info">
+                    <span id="modal-poem-theme"><i class="fa-solid fa-tag"></i> الغرض الشعري</span>
+                    <span id="modal-poem-type"><i class="fa-solid fa-feather"></i> فصحى</span>
+                    <span id="modal-poem-rhyme"><i class="fa-solid fa-hashtag"></i> حرف الروي</span>
+                    <span id="modal-poem-views"><i class="fa-solid fa-eye"></i> 0 قراءة</span>
+                </div>
+
+                <div class="poem-text-container Amiri-font" id="poem-verses-container" style="font-size: 22px;">
+                    <!-- Dual hemistich rows rendered here -->
+                </div>
+            </div>
+            
+            <footer class="modal-footer">
+                <div class="poem-origin">
+                    <span id="modal-poem-contributor">المساهم: -</span>
+                    <span id="modal-poem-date">تاريخ الإضافة: -</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Social Share-Card Modal -->
+    <div id="share-card-modal" class="modal">
+        <div class="modal-overlay" onclick="closeShareModal()"></div>
+        <div class="modal-content share-card-content">
+            <header class="modal-header">
+                <h3>تصدير بطاقة شعرية للمشاركة</h3>
+                <button class="modal-close" onclick="closeShareModal()"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+            <div class="modal-body share-body">
+                <p>اختر بيتاً من الأبيات أدناه لتقديمه في بطاقة أدبية مميزة:</p>
+                <div class="share-verses-selector" id="share-verses-list">
+                    <!-- List of verses to select -->
+                </div>
+                
+                <div class="share-card-preview-container">
+                    <h4>معاينة البطاقة:</h4>
+                    <div id="share-card-canvas-preview" class="share-card-preview-bg">
+                        <!-- Canvas preview generated dynamically -->
+                    </div>
+                </div>
+            </div>
+            <footer class="modal-footer share-footer">
+                <button id="btn-download-share-card" class="btn accent-btn"><i class="fa-solid fa-download"></i> تحميل البطاقة كصورة</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>

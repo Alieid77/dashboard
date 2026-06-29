@@ -1,0 +1,2134 @@
+/* Modern Glassmorphism Design System - Poets & Poems Dashboard */
+
+/* CSS custom properties for rich theme colors and assets */
+:root {
+    --bg-base: #070d0a; /* Obsidian black with dark emerald tint */
+    --bg-sidebar: #0a1410;
+    --bg-surface: rgba(16, 28, 23, 0.45); /* Translucent emerald slate */
+    --bg-surface-hover: rgba(28, 48, 40, 0.65);
+    
+    --color-emerald-light: #10b981;
+    --color-emerald-deep: #064e3b;
+    --color-gold: #d4af37;
+    --color-gold-hover: #f3e5ab;
+    --color-gold-dim: #c5a880;
+    
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --border-color: rgba(212, 175, 55, 0.15); /* Gold outline tint */
+    --border-glow: 0 0 15px rgba(212, 175, 55, 0.08);
+    
+    --font-ui: 'Cairo', 'Tajawal', sans-serif;
+    --font-poetry: 'Amiri', 'Lateef', serif;
+    
+    --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius-sm: 8px;
+    --border-radius-md: 14px;
+    --border-radius-lg: 24px;
+    
+    --glass-blur: blur(14px);
+}
+
+/* Global Reset & Base Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gold-dim) var(--bg-sidebar);
+}
+
+body {
+    font-family: var(--font-ui);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(6, 78, 59, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.04) 0%, transparent 45%);
+    background-attachment: fixed;
+}
+
+/* Custom Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-gold-dim);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold);
+}
+
+/* Utility classes */
+.hidden { display: none !important; }
+.btn-full { width: 100%; }
+
+/* Buttons */
+.btn {
+    font-family: var(--font-ui);
+    padding: 10px 20px;
+    border-radius: var(--border-radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition-smooth);
+}
+
+.primary-btn {
+    background-color: var(--color-emerald-deep);
+    color: var(--text-primary);
+    border: 1px solid var(--color-emerald-light);
+}
+.primary-btn:hover {
+    background-color: var(--color-emerald-light);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+.accent-btn {
+    background-color: var(--color-gold);
+    color: #000;
+    font-weight: 700;
+}
+.accent-btn:hover {
+    background-color: var(--color-gold-hover);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.icon-btn {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+.icon-btn:hover {
+    background: var(--bg-surface-hover);
+    border-color: var(--color-gold);
+}
+
+/* Loading Overlay & Animations */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(7, 13, 10, 0.95);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease;
+}
+
+.loader-content {
+    text-align: center;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.loader-calligraphy {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 30px;
+}
+
+.calligraphy-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-poetry);
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--color-gold);
+    z-index: 2;
+}
+
+.loader-circle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-top-color: var(--color-emerald-light);
+    border-radius: 50%;
+    animation: spin 1.5s linear infinite;
+}
+
+.loader-circle-outer {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 140px;
+    height: 140px;
+    border: 1px dashed rgba(212, 175, 55, 0.3);
+    border-radius: 50%;
+    animation: spin-reverse 8s linear infinite;
+}
+
+.loader-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-emerald-light), var(--color-gold));
+    transition: width 0.3s ease;
+}
+
+.loader-status {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* App Layout */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 280px;
+    background-color: var(--bg-sidebar);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 25px 15px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 100;
+    transition: var(--transition-smooth);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    padding: 0 10px;
+}
+
+.brand-icon {
+    font-size: 28px;
+    color: var(--color-gold);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.brand-details h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.brand-details span {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.sidebar-nav li {
+    margin-bottom: 12px;
+}
+
+.nav-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 12px 18px;
+    color: var(--text-secondary);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: right;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.nav-btn i {
+    font-size: 18px;
+    transition: var(--transition-smooth);
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: var(--bg-surface);
+    color: var(--color-gold);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--border-glow);
+}
+
+.nav-btn.active i {
+    color: var(--color-gold);
+    transform: scale(1.1);
+}
+
+.sidebar-footer {
+    padding: 15px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.user-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-badge .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-gold);
+}
+
+.user-badge .user-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.user-badge .user-info span {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* Main Content Area */
+.main-content {
+    flex-grow: 1;
+    margin-right: 280px; /* Offset for RTL sidebar */
+    padding: 40px;
+    min-height: 100vh;
+}
+
+.mobile-header {
+    display: none;
+}
+
+/* Tab panes */
+.tab-pane {
+    display: none;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.pane-header {
+    margin-bottom: 35px;
+}
+
+.pane-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--color-gold);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.pane-header p {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.flex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.random-poem-badge {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 10px 18px;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-gold);
+    transition: var(--transition-smooth);
+}
+
+.random-poem-badge:hover {
+    background: var(--bg-surface-hover);
+    border-color: var(--color-gold);
+    box-shadow: var(--border-glow);
+}
+
+/* KPI Widgets Grid */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.kpi-card {
+    background: var(--bg-surface);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: var(--border-radius-lg);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: var(--transition-smooth);
+    box-shadow: var(--border-glow);
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+    background: var(--bg-surface-hover);
+    border-color: var(--color-gold);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15);
+}
+
+.kpi-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--border-radius-md);
+    background: rgba(212, 175, 55, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--color-gold);
+}
+
+.kpi-data {
+    display: flex;
+    flex-direction: column;
+}
+
+.kpi-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.kpi-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.kpi-trend {
+    margin-right: auto;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.kpi-trend.positive {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--color-emerald-light);
+}
+
+/* Charts Layout Grid */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 1100px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-card {
+    background: var(--bg-surface);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 25px;
+    box-shadow: var(--border-glow);
+}
+
+.chart-card.large {
+    grid-column: span 1;
+}
+
+.chart-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chart-card h3 i {
+    color: var(--color-gold);
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Stat Leaderboards */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 500px) {
+    .stats-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.leaderboard-card {
+    background: var(--bg-surface);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 25px;
+}
+
+.leaderboard-card h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+}
+
+.leaderboard-card h3 i {
+    color: var(--color-gold);
+}
+
+.leaderboard-list {
+    list-style: none;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: var(--transition-smooth);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+}
+
+.leaderboard-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.leaderboard-item:last-child {
+    border-bottom: none;
+}
+
+.rank-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--color-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.leaderboard-item:nth-child(1) .rank-badge {
+    background: var(--color-gold);
+    color: #000;
+}
+.leaderboard-item:nth-child(2) .rank-badge {
+    background: #c0c0c0;
+    color: #000;
+}
+.leaderboard-item:nth-child(3) .rank-badge {
+    background: #cd7f32;
+    color: #000;
+}
+
+.leaderboard-info {
+    flex-grow: 1;
+}
+
+.leaderboard-name {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.leaderboard-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.leaderboard-score {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--color-emerald-light);
+}
+
+/* Filter Toolbars */
+.filter-toolbar {
+    background: var(--bg-surface);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: var(--border-radius-lg);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+    box-shadow: var(--border-glow);
+}
+
+.search-box {
+    flex-grow: 1;
+    position: relative;
+    min-width: 280px;
+}
+
+.search-box i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border-radius: var(--border-radius-md);
+    background: rgba(7, 13, 10, 0.6);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.search-box input:focus {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.selectors-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.custom-select-wrapper select {
+    padding: 12px 20px;
+    border-radius: var(--border-radius-md);
+    background: rgba(7, 13, 10, 0.6);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    outline: none;
+    cursor: pointer;
+    min-width: 160px;
+    transition: var(--transition-smooth);
+}
+
+.custom-select-wrapper select:focus {
+    border-color: var(--color-gold);
+}
+
+/* Poets Cards Grid */
+.poets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.poet-card {
+    background: var(--bg-surface);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 25px;
+    text-align: center;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.poet-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-emerald-light), var(--color-gold));
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.poet-card:hover {
+    transform: translateY(-5px);
+    background: var(--bg-surface-hover);
+    border-color: var(--color-gold);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.12);
+}
+
+.poet-card:hover::before {
+    opacity: 1;
+}
+
+.poet-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    border: 2px solid var(--color-gold);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: var(--color-gold);
+    background-color: var(--bg-sidebar);
+}
+
+.poet-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+}
+
+.poet-meta {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.poet-stats-summary {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(7, 13, 10, 0.4);
+    padding: 10px;
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-item .val {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-emerald-light);
+}
+
+.stat-item .lbl {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* Pagination / Results count */
+.pagination-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.results-count {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Poems Directory layout */
+.poems-list-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.poem-list-card {
+    background: var(--bg-surface);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.poem-list-card:hover {
+    background: var(--bg-surface-hover);
+    border-color: var(--color-gold);
+    transform: translateX(-5px);
+}
+
+.poem-brief-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.poem-list-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.poem-list-poet {
+    font-size: 13px;
+    color: var(--color-gold);
+}
+
+.poem-list-excerpt {
+    font-family: var(--font-poetry);
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+.poem-badges {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+}
+
+.badge.type {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.2);
+    color: var(--color-emerald-light);
+}
+
+.badge.rhyme {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: rgba(212, 175, 55, 0.2);
+    color: var(--color-gold);
+}
+
+/* Insights tab custom layouts */
+.insights-tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 1000px) {
+    .insights-tools-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tool-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 25px;
+}
+
+.tool-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.tool-title i {
+    font-size: 20px;
+    color: var(--color-gold);
+}
+
+.tool-title h3 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.tool-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* Rhyme Explorer buttons */
+.rhyme-selection-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.rhyme-btn {
+    height: 40px;
+    border: 1px solid var(--border-color);
+    background: rgba(7, 13, 10, 0.4);
+    color: var(--text-primary);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    font-family: var(--font-poetry);
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.rhyme-btn:hover, .rhyme-btn.active {
+    background: var(--color-gold);
+    color: #000;
+    border-color: var(--color-gold);
+    box-shadow: var(--border-glow);
+}
+
+.hidden-panel {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.rhyme-poems-scroll {
+    max-height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.rhyme-poem-link {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.rhyme-poem-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--color-gold);
+}
+
+/* Poet Comparison */
+.comparison-selectors {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.select-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.select-col label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.select-col select {
+    padding: 10px;
+    border-radius: var(--border-radius-sm);
+    background: rgba(7, 13, 10, 0.6);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    outline: none;
+    cursor: pointer;
+}
+
+.vs-divider {
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--color-gold);
+    margin-top: 20px;
+}
+
+.comparison-output-card {
+    margin-top: 25px;
+    background: rgba(7, 13, 10, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.comparison-table th {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-gold);
+    padding: 10px;
+    text-align: center;
+}
+
+.comparison-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    text-align: center;
+    font-size: 14px;
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-table td.property-name {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.comparison-bio-row td {
+    text-align: right;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Quote Deck */
+.quote-generator-card {
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.3) 0%, rgba(10, 20, 16, 0.5) 100%);
+    border-color: var(--color-gold);
+}
+
+.quote-deck-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.quote-display-card {
+    width: 100%;
+    padding: 30px;
+    text-align: center;
+    background: rgba(7, 13, 10, 0.5);
+    border: 1px dashed var(--border-color);
+    border-radius: var(--border-radius-md);
+}
+
+.quote-verse {
+    font-family: var(--font-poetry);
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--color-gold-hover);
+    line-height: 1.8;
+}
+
+.quote-meta {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.quote-author {
+    color: var(--text-primary);
+    font-weight: bold;
+}
+
+.quote-poem {
+    color: var(--text-secondary);
+}
+
+.quote-actions {
+    display: flex;
+    gap: 15px;
+}
+
+/* Library Layout & Bookmarks */
+.library-layout {
+    min-height: 400px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.empty-state i {
+    font-size: 64px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    max-width: 450px;
+    margin: 0 auto 25px;
+}
+
+.library-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 25px;
+}
+
+@media (max-width: 900px) {
+    .library-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.library-list-panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 20px;
+}
+
+.library-list-panel h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.library-scroll-list {
+    max-height: 450px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.library-item-card {
+    padding: 15px;
+    background: rgba(7, 13, 10, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.library-item-card:hover, .library-item-card.active {
+    border-color: var(--color-gold);
+    background: var(--bg-surface-hover);
+}
+
+.library-item-info h4 {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.library-item-info span {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.library-item-actions button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    transition: var(--transition-smooth);
+}
+
+.library-item-actions button:hover {
+    color: #ef4444; /* red delete */
+}
+
+.library-notes-panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 25px;
+}
+
+.notes-empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--text-secondary);
+}
+
+.notes-empty-state i {
+    font-size: 40px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.notes-editor-container h3 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.notes-editor-container p {
+    font-size: 13px;
+    color: var(--color-gold);
+    margin-bottom: 20px;
+}
+
+.note-edit-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.note-edit-area label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.note-edit-area textarea {
+    width: 100%;
+    height: 250px;
+    padding: 15px;
+    border-radius: var(--border-radius-md);
+    background: rgba(7, 13, 10, 0.6);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.6;
+    outline: none;
+    resize: none;
+}
+
+.note-edit-area textarea:focus {
+    border-color: var(--color-gold);
+}
+
+.note-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#note-save-status {
+    font-size: 13px;
+    color: var(--color-emerald-light);
+}
+
+/* Trivia Game */
+.trivia-container {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.trivia-screen {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.trivia-welcome-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 40px;
+    text-align: center;
+    box-shadow: var(--border-glow);
+}
+
+.trivia-hero-icon {
+    font-size: 54px;
+    color: var(--color-gold);
+    margin-bottom: 20px;
+}
+
+.trivia-welcome-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.trivia-welcome-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.game-modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.mode-card {
+    background: rgba(7, 13, 10, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.mode-card:hover, .mode-card.active {
+    border-color: var(--color-gold);
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.mode-card h4 {
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--color-gold);
+}
+
+.mode-card p {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.lg-btn {
+    padding: 15px 40px;
+    font-size: 18px;
+}
+
+/* Active Gameplay screen */
+.trivia-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.trivia-score {
+    color: var(--color-gold);
+}
+
+.trivia-timer {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.trivia-question-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 35px 25px;
+    margin-bottom: 25px;
+    text-align: center;
+    box-shadow: var(--border-glow);
+}
+
+.question-prompt {
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.question-verse {
+    font-family: var(--font-poetry);
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--color-gold-hover);
+    line-height: 1.8;
+}
+
+.trivia-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 500px) {
+    .trivia-options-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.option-btn {
+    padding: 15px;
+    border-radius: var(--border-radius-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    outline: none;
+    text-align: center;
+}
+
+.option-btn:hover {
+    background: var(--bg-surface-hover);
+    border-color: var(--color-gold);
+}
+
+.option-btn.correct {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--color-emerald-light);
+    color: var(--color-emerald-light);
+}
+
+.option-btn.incorrect {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+.trivia-feedback {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 20px;
+    text-align: center;
+    margin-top: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.feedback-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.feedback-icon.correct::before {
+    content: '🎉';
+}
+.feedback-icon.incorrect::before {
+    content: '😢';
+}
+
+.feedback-text {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Trivia End Screen */
+.trivia-result-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 40px;
+    text-align: center;
+    box-shadow: var(--border-glow);
+}
+
+.result-badge {
+    font-size: 64px;
+    color: var(--color-gold);
+    margin-bottom: 20px;
+}
+
+.final-score-text {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#trivia-final-score {
+    color: var(--color-gold);
+    font-size: 32px;
+}
+
+.evaluation-text {
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+}
+
+.score-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 35px;
+    font-weight: bold;
+}
+
+.correct-text { color: var(--color-emerald-light); }
+.incorrect-text { color: #ef4444; }
+
+.result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Modals & Drawers */
+.drawer, .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    visibility: hidden;
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.drawer.active, .modal.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.drawer-overlay, .modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+/* Drawer specific (Slide from Left in LTR, Right in RTL) */
+.drawer-content {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0; /* Sliding out from the left (since side menu is on the right) */
+    width: 600px;
+    max-width: 90vw;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    box-shadow: 20px 0 40px rgba(0, 0, 0, 0.6);
+    transform: translateX(-100%);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+}
+
+.drawer.active .drawer-content {
+    transform: translateX(0);
+}
+
+.drawer-close, .modal-close {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.drawer-body {
+    padding: 40px 30px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+/* Modal details */
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 800px;
+    max-width: 95vw;
+    max-height: 90vh;
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal.active .modal-content {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.poem-details-header h3 {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.poem-details-header p {
+    font-size: 12px;
+    color: var(--color-gold);
+}
+
+.modal-actions-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-left: 30px; /* Spacer for close button */
+}
+
+.btn-action {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    padding: 5px;
+}
+
+.btn-action:hover, .btn-action.active {
+    color: var(--color-gold);
+}
+
+.modal-body {
+    padding: 25px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.modal-footer {
+    padding: 15px 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.poem-origin {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Immersive Poem Reader */
+.poem-meta-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    background: rgba(0, 0, 0, 0.15);
+    padding: 10px 15px;
+    border-radius: var(--border-radius-sm);
+}
+
+.poem-meta-info span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.poem-text-container {
+    text-align: center;
+    padding: 20px 0;
+    line-height: 2.2;
+    direction: rtl;
+}
+
+.verse-row {
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    cursor: pointer;
+    padding: 8px 15px;
+    border-radius: var(--border-radius-sm);
+    transition: var(--transition-smooth);
+}
+
+.verse-row:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.hemistich {
+    flex: 1;
+    max-width: 320px;
+    display: inline-block;
+}
+
+.hemistich-1 {
+    text-align: left;
+}
+
+.hemistich-2 {
+    text-align: right;
+}
+
+.verse-separator {
+    color: var(--color-gold);
+    font-size: 12px;
+    opacity: 0.6;
+    width: 30px;
+    text-align: center;
+}
+
+/* Mobile responsive verses */
+@media (max-width: 768px) {
+    .verse-row {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 5px;
+    }
+    
+    .hemistich {
+        text-align: center;
+        max-width: 100%;
+        display: block;
+    }
+    
+    .verse-separator {
+        display: block;
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+/* Floating Style Popover */
+.style-popover {
+    position: absolute;
+    top: 65px;
+    left: 65px;
+    width: 280px;
+    background: var(--bg-sidebar);
+    border: 1px solid var(--color-gold);
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 100;
+    animation: fadeIn 0.2s ease forwards;
+}
+
+.popover-section {
+    margin-bottom: 15px;
+}
+
+.popover-section:last-child {
+    margin-bottom: 0;
+}
+
+.popover-section h4 {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.font-size-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.3);
+    padding: 5px;
+    border-radius: var(--border-radius-sm);
+}
+
+.size-btn {
+    background: var(--bg-surface);
+    border: none;
+    color: var(--text-primary);
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: var(--border-radius-sm);
+}
+
+.font-family-selectors {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.font-select {
+    padding: 8px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    text-align: right;
+    border-radius: var(--border-radius-sm);
+}
+
+.font-select.active {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+}
+
+.theme-selectors {
+    display: flex;
+    gap: 8px;
+}
+
+.theme-select {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.theme-select:hover {
+    transform: scale(1.1);
+}
+
+.theme-select.white { background: #ffffff; border-color: #ccc; }
+.theme-select.sepia { background: #f4ecd8; }
+.theme-select.dark { background: #2b2b2b; }
+.theme-select.emerald { background: #082f25; }
+
+/* Poem Reader Themes */
+.reader-mode-white { background: #ffffff; color: #1f2937; }
+.reader-mode-white .poem-meta-info { background: #f3f4f6; color: #4b5563; }
+.reader-mode-white .verse-separator { color: #854d0e; }
+.reader-mode-white .verse-row:hover { background: rgba(0,0,0,0.03); }
+
+.reader-mode-sepia { background: #f4ecd8; color: #5c3d2e; }
+.reader-mode-sepia .poem-meta-info { background: #eae0c9; color: #7c5a43; }
+.reader-mode-sepia .verse-separator { color: #8c5b3f; }
+.reader-mode-sepia .verse-row:hover { background: rgba(92, 61, 46, 0.05); }
+
+.reader-mode-dark { background: #1e1e1e; color: #e0e0e0; }
+.reader-mode-dark .poem-meta-info { background: #2c2c2c; color: #a0a0a0; }
+.reader-mode-dark .verse-separator { color: var(--color-gold); }
+.reader-mode-dark .verse-row:hover { background: rgba(255, 255, 255, 0.03); }
+
+.reader-mode-emerald { background: #082f25; color: #ebd0aa; }
+.reader-mode-emerald .poem-meta-info { background: #0f4033; color: #d1b794; }
+.reader-mode-emerald .verse-separator { color: var(--color-gold); }
+.reader-mode-emerald .verse-row:hover { background: rgba(235, 208, 170, 0.04); }
+
+/* Share Card Modal styling */
+.share-card-content {
+    width: 600px;
+}
+
+.share-body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.share-verses-selector {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.share-verse-option {
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.02);
+    border-radius: var(--border-radius-sm);
+    font-size: 13px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.share-verse-option:hover, .share-verse-option.selected {
+    background: var(--color-gold);
+    color: #000;
+}
+
+.share-card-preview-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.share-card-preview-bg {
+    width: 100%;
+    height: 250px;
+    background: radial-gradient(circle at center, #112d24 0%, #061712 100%);
+    border: 1px solid var(--color-gold);
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 20px;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+}
+
+.share-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Poet profile drawer layout */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid var(--color-gold);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    color: var(--color-gold);
+    background-color: var(--bg-base);
+}
+
+.profile-title h3 {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.profile-title span {
+    font-size: 13px;
+    color: var(--color-gold);
+}
+
+.profile-body h4 {
+    font-size: 16px;
+    color: var(--color-gold);
+    margin: 25px 0 10px;
+    border-right: 3px solid var(--color-gold);
+    padding-right: 10px;
+}
+
+.profile-bio {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-primary);
+    white-space: pre-line;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.profile-stat-box {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    border-radius: var(--border-radius-md);
+    text-align: center;
+}
+
+.profile-stat-box .val {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--color-emerald-light);
+}
+
+.profile-stat-box .lbl {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.profile-poems-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-poem-item {
+    padding: 12px 15px;
+    background: rgba(255,255,255,0.02);
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.profile-poem-item:hover {
+    background: var(--bg-surface-hover);
+    color: var(--color-gold);
+}
+
+.profile-poem-item h5 {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.profile-poem-item span {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* Fonts styling */
+.Amiri-font { font-family: 'Amiri', serif !important; }
+.Cairo-font { font-family: 'Cairo', sans-serif !important; }
+.Tajawal-font { font-family: 'Tajawal', sans-serif !important; }
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .sidebar {
+        transform: translateX(100%); /* Hide sidebar */
+        right: 0;
+    }
+    
+    .sidebar.active {
+        transform: translateX(0); /* Slide in sidebar */
+    }
+    
+    .main-content {
+        margin-right: 0;
+        padding: 20px;
+        padding-top: 80px; /* Offset for mobile header */
+    }
+    
+    .mobile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background: var(--bg-sidebar);
+        border-bottom: 1px solid var(--border-color);
+        padding: 0 20px;
+        z-index: 500;
+    }
+    
+    .mobile-menu-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-primary);
+        font-size: 20px;
+        cursor: pointer;
+    }
+    
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .mobile-brand h2 {
+        font-size: 18px;
+        font-weight: bold;
+    }
+    
+    .mobile-bookmark {
+        color: var(--color-gold);
+        font-size: 18px;
+        cursor: pointer;
+    }
+}
